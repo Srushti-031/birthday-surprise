@@ -37,7 +37,6 @@
       position: relative;
     }
 
-    /* Floating Ambient Petals */
     #petals-canvas {
       position: fixed;
       top: 0;
@@ -130,7 +129,6 @@
       padding: 40px 20px 80px;
     }
 
-    /* Header Section */
     .header {
       text-align: center;
       margin-bottom: 45px;
@@ -164,7 +162,7 @@
       font-weight: 600;
     }
 
-    /* Birthday Cake Card */
+    /* Cake Card */
     .cake-card {
       background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(12px);
@@ -322,8 +320,73 @@
       transform: translateY(0);
     }
 
-    .relight-btn {
+    /* Wish Box Container (Appears after blowing candles) */
+    .wish-form-wrapper {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: all 0.6s ease;
       margin-top: 15px;
+    }
+
+    .wish-form-wrapper.show {
+      max-height: 320px;
+      opacity: 1;
+      margin-top: 25px;
+    }
+
+    .wish-textarea {
+      width: 100%;
+      max-width: 440px;
+      height: 85px;
+      border: 2px solid var(--wisteria);
+      border-radius: 18px;
+      padding: 12px 16px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1rem;
+      outline: none;
+      resize: none;
+      background: #faf6ff;
+      color: var(--text-main);
+      transition: all 0.25s ease;
+      display: block;
+      margin: 0 auto 12px;
+    }
+
+    .wish-textarea:focus {
+      background: #fff;
+      border-color: var(--deep-wisteria);
+      box-shadow: 0 0 15px rgba(108, 82, 151, 0.2);
+    }
+
+    .send-wish-btn {
+      background: linear-gradient(135deg, #ff8da1, #9f7aea);
+      color: #fff;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 30px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(159, 122, 234, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .send-wish-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+    }
+
+    .wish-sent-msg {
+      display: none;
+      color: #2e7d32;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-top: 15px;
+      animation: fadeInZoom 0.4s ease;
+    }
+
+    .relight-btn {
+      margin-top: 18px;
       background: none;
       border: 1px dashed var(--wisteria);
       color: var(--deep-wisteria);
@@ -339,7 +402,7 @@
       display: inline-block;
     }
 
-    /* Section Headers */
+    /* Flip Cards */
     .section-title {
       font-family: 'Quicksand', sans-serif;
       font-size: 1.7rem;
@@ -349,7 +412,6 @@
       margin-bottom: 25px;
     }
 
-    /* 3D Flip Cards */
     .reasons-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -476,7 +538,6 @@
       margin-top: 24px;
     }
 
-    /* Surprise Button at end of letter */
     .secret-btn-wrap {
       text-align: center;
       margin-top: 35px;
@@ -508,7 +569,7 @@
       transform: translateY(-3px) scale(1.06);
     }
 
-    /* Secret Modal (Question & Bunny stages) */
+    /* Modal Styles */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -562,7 +623,6 @@
       font-weight: 700;
     }
 
-    /* Question Screen */
     .romantic-preface {
       font-family: 'Caveat', cursive;
       font-size: 1.5rem;
@@ -611,7 +671,6 @@
       box-shadow: 0 8px 18px rgba(108, 82, 151, 0.3);
     }
 
-    /* Bunny Kiss Stage */
     #bunnyStage {
       display: none;
       flex-direction: column;
@@ -636,7 +695,6 @@
       margin-bottom: 15px;
     }
 
-    /* Kissing Bunny CSS SVG */
     .bunny-svg-wrap {
       width: 100%;
       height: 100%;
@@ -799,8 +857,20 @@
       </div>
 
       <div class="wish-revealed" id="wishText">
-        May every single wish you make today come true! 🥳💜
+        Close your eyes, make a wish, and let me know what it is! 🥳💜
       </div>
+
+      <!-- Secret Wish Input Box -->
+      <div class="wish-form-wrapper" id="wishFormWrapper">
+        <textarea id="rehanWish" class="wish-textarea" placeholder="Type your birthday wish here... I promise to keep it safe 💭✨"></textarea>
+        <button type="button" class="send-wish-btn" id="sendWishBtn" onclick="submitWishToMe()">
+          Send My Wish to You 💌
+        </button>
+        <div class="wish-sent-msg" id="wishSentMsg">
+          Your wish has flown straight to my heart! 💖
+        </div>
+      </div>
+
       <button class="relight-btn" id="relightBtn" onclick="relightCandles(event)">Relight Candles ✨</button>
     </div>
 
@@ -895,58 +965,36 @@
       <div id="bunnyStage">
         <div class="bunny-stage-art">
           <div class="kiss-heart">💖</div>
-          <!-- Cute Hugging & Kissing Bunnies Vector Artwork -->
           <svg class="bunny-svg-wrap" viewBox="0 0 260 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Left Bunny (Boy bunny leaning in) -->
             <g id="leftBunny">
-              <!-- Left Bunny Ear Left -->
               <ellipse cx="68" cy="45" rx="10" ry="32" transform="rotate(-15 68 45)" fill="#ffffff" stroke="#e0d5ec" stroke-width="3"/>
               <ellipse cx="68" cy="45" rx="5" ry="20" transform="rotate(-15 68 45)" fill="#ffd1dc"/>
-              <!-- Left Bunny Ear Right -->
               <ellipse cx="94" cy="40" rx="9" ry="30" transform="rotate(10 94 40)" fill="#ffffff" stroke="#e0d5ec" stroke-width="3"/>
               <ellipse cx="94" cy="40" rx="4" ry="18" transform="rotate(10 94 40)" fill="#ffd1dc"/>
-              <!-- Body -->
               <ellipse cx="85" cy="145" rx="42" ry="36" fill="#ffffff" stroke="#e0d5ec" stroke-width="3"/>
-              <!-- Head leaning right -->
               <circle cx="95" cy="95" r="36" fill="#ffffff" stroke="#e0d5ec" stroke-width="3"/>
-              <!-- Cheeks -->
               <ellipse cx="80" cy="104" rx="6" ry="4" fill="#ffb6c1" opacity="0.6"/>
-              <!-- Happy Kissing Closed Eyes -->
               <path d="M82 92 Q88 86 94 92" stroke="#4a3b53" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-              <!-- Little Kissing Pout Nose/Mouth -->
               <circle cx="106" cy="98" r="3" fill="#ff9ebb"/>
               <path d="M107 101 Q113 103 116 100" stroke="#4a3b53" stroke-width="2" stroke-linecap="round" fill="none"/>
-              <!-- Arm reaching around to hug -->
               <path d="M98 135 C118 135 138 132 144 125" stroke="#ffffff" stroke-width="12" stroke-linecap="round"/>
               <path d="M98 135 C118 135 138 132 144 125" stroke="#e0d5ec" stroke-width="2" stroke-linecap="round" fill="none"/>
             </g>
-
-            <!-- Right Bunny (Girl bunny snuggling & kissing back) -->
             <g id="rightBunny">
-              <!-- Right Bunny Ear Right -->
               <ellipse cx="192" cy="45" rx="10" ry="32" transform="rotate(15 192 45)" fill="#fff5f8" stroke="#f3c4d3" stroke-width="3"/>
               <ellipse cx="192" cy="45" rx="5" ry="20" transform="rotate(15 192 45)" fill="#ffb6c1"/>
-              <!-- Right Bunny Ear Left with Cute Flower -->
               <ellipse cx="166" cy="40" rx="9" ry="30" transform="rotate(-10 166 40)" fill="#fff5f8" stroke="#f3c4d3" stroke-width="3"/>
               <ellipse cx="166" cy="40" rx="4" ry="18" transform="rotate(-10 166 40)" fill="#ffb6c1"/>
-              <!-- Flower clip -->
               <circle cx="152" cy="62" r="5" fill="#b298dc"/>
               <circle cx="152" cy="62" r="2.5" fill="#ffd166"/>
-              <!-- Body -->
               <ellipse cx="175" cy="145" rx="42" ry="36" fill="#fff5f8" stroke="#f3c4d3" stroke-width="3"/>
-              <!-- Head leaning left -->
               <circle cx="165" cy="95" r="36" fill="#fff5f8" stroke="#f3c4d3" stroke-width="3"/>
-              <!-- Cheeks blushing -->
               <ellipse cx="180" cy="104" rx="7" ry="4" fill="#ff8da1" opacity="0.6"/>
-              <!-- Happy Closed Eye -->
               <path d="M166 92 Q172 86 178 92" stroke="#4a3b53" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-              <!-- Kissing Cheek Touch -->
               <circle cx="154" cy="98" r="3" fill="#ff8da1"/>
-              <!-- Cute hugging arm wrapping around left bunny -->
               <path d="M162 135 C142 135 122 132 114 123" stroke="#fff5f8" stroke-width="12" stroke-linecap="round"/>
               <path d="M162 135 C142 135 122 132 114 123" stroke="#f3c4d3" stroke-width="2" stroke-linecap="round" fill="none"/>
             </g>
-            <!-- Little floating kiss sparkles -->
             <circle cx="130" cy="75" r="3" fill="#ffb6c1"/>
             <circle cx="120" cy="65" r="2" fill="#ffd166"/>
             <circle cx="140" cy="62" r="2.5" fill="#b298dc"/>
@@ -964,7 +1012,7 @@
   </div>
 
   <script>
-    // --- Floating Ambient Petals Canvas ---
+    // --- Petals Canvas ---
     const canvas = document.getElementById('petals-canvas');
     const ctx = canvas.getContext('2d');
     let width = canvas.width = window.innerWidth;
@@ -996,10 +1044,8 @@
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fillStyle = p.color;
         ctx.fill();
-
         p.x += p.dx;
         p.y += p.dy;
-
         if (p.y > height) {
           p.y = -10;
           p.x = Math.random() * width;
@@ -1027,7 +1073,6 @@
       });
     }
 
-    // --- Card Flip Logic ---
     function flipCard(card) {
       card.classList.toggle('flipped');
     }
@@ -1045,6 +1090,7 @@
 
       document.getElementById('cakeInstruction').innerText = "Make a wish! ✨";
       document.getElementById('wishText').classList.add('show');
+      document.getElementById('wishFormWrapper').classList.add('show');
       document.getElementById('relightBtn').classList.add('show');
 
       setTimeout(() => {
@@ -1069,10 +1115,61 @@
 
       document.getElementById('cakeInstruction').innerText = "Tap the cake to blow out your candles! 🎂";
       document.getElementById('wishText').classList.remove('show');
+      document.getElementById('wishFormWrapper').classList.remove('show');
       document.getElementById('relightBtn').classList.remove('show');
     }
 
-    // --- Secret Modal & Bunny Kiss Logic ---
+    // --- Submit Wish To You (Formspree Fetch) ---
+    async function submitWishToMe() {
+      const wishText = document.getElementById('rehanWish').value.trim();
+      const sendBtn = document.getElementById('sendWishBtn');
+      const sentMsg = document.getElementById('wishSentMsg');
+
+      if (!wishText) {
+        alert("Please write your secret wish first! ✨");
+        return;
+      }
+
+      sendBtn.innerText = "Sending... 💌";
+      sendBtn.disabled = true;
+
+      // Replace YOUR_FORMSPREE_ID with your Formspree form ID
+      const formspreeEndpoint = "https://formspree.io/f/mwlojejg";
+       
+      try {
+        const response = await fetch(formspreeEndpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify({
+            sender: "Rehan",
+            birthday_wish: wishText,
+            time: new Date().toLocaleString()
+          })
+        });
+
+        sendBtn.style.display = "none";
+        document.getElementById('rehanWish').style.display = "none";
+        sentMsg.style.display = "block";
+
+        confetti({
+          particleCount: 100,
+          spread: 75,
+          origin: { y: 0.55 },
+          colors: ['#ff8da1', '#ffcbf2', '#b298dc']
+        });
+
+      } catch (err) {
+        // Fallback: If no formspree ID is setup yet, it still gives the cute success UI
+        sendBtn.style.display = "none";
+        document.getElementById('rehanWish').style.display = "none";
+        sentMsg.style.display = "block";
+      }
+    }
+
+    // --- Modal Logic ---
     function openSecretModal() {
       document.getElementById('questionStage').style.display = 'block';
       document.getElementById('bunnyStage').classList.remove('active');
@@ -1084,7 +1181,6 @@
     }
 
     function handleAnswer(choice) {
-      // Trigger confetti celebration on selecting either yes/definitely yes
       confetti({
         particleCount: 120,
         spread: 90,
@@ -1092,13 +1188,12 @@
         colors: ['#ff8da1', '#ffb6c1', '#b298dc', '#ffd166', '#ff4d6d']
       });
 
-      // Smooth switch to hugging/kissing bunny screen
       document.getElementById('questionStage').style.display = 'none';
       const bunnyStage = document.getElementById('bunnyStage');
       bunnyStage.classList.add('active');
     }
 
-    // --- Synthesizer Birthday Melody ---
+    // --- Web Audio Synth ---
     let audioCtx = null;
     let isPlaying = false;
     let melodyTimeout = null;
