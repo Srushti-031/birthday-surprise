@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Happy Birthday! 🎂✨</title>
+  <title>Happy Birthday, My Darling! 🎂✨</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
@@ -37,7 +37,7 @@
       position: relative;
     }
 
-    /* Ambient Floating Petals Canvas */
+    /* Floating Ambient Petals */
     #petals-canvas {
       position: fixed;
       top: 0;
@@ -48,7 +48,7 @@
       z-index: 1;
     }
 
-    /* Unboxing Overlay */
+    /* Unboxing Overlay Screen */
     #gift-modal {
       position: fixed;
       inset: 0;
@@ -90,14 +90,14 @@
 
     .gift-title {
       font-family: 'Quicksand', sans-serif;
-      font-size: 1.8rem;
+      font-size: 1.85rem;
       font-weight: 700;
       color: var(--deep-wisteria);
       margin-bottom: 8px;
     }
 
     .gift-subtitle {
-      font-size: 1rem;
+      font-size: 1.05rem;
       color: var(--text-muted);
       margin-bottom: 24px;
     }
@@ -164,9 +164,9 @@
       font-weight: 600;
     }
 
-    /* Interactive Cake Card */
+    /* Birthday Cake Card */
     .cake-card {
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(12px);
       border-radius: 28px;
       padding: 35px 25px;
@@ -197,7 +197,6 @@
       cursor: pointer;
     }
 
-    /* Cake CSS Elements */
     .cake-container {
       position: relative;
       display: flex;
@@ -350,7 +349,7 @@
       margin-bottom: 25px;
     }
 
-    /* Flip Cards Section */
+    /* 3D Flip Cards */
     .reasons-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -360,7 +359,7 @@
 
     .flip-card {
       background: transparent;
-      height: 190px;
+      height: 195px;
       perspective: 1000px;
       cursor: pointer;
     }
@@ -420,7 +419,7 @@
       color: var(--warm-burgundy);
       transform: rotateY(180deg);
       border: 2px solid var(--wisteria);
-      font-size: 1.05rem;
+      font-size: 0.98rem;
       font-weight: 700;
       line-height: 1.45;
     }
@@ -429,7 +428,7 @@
     .letter-card {
       background: var(--white);
       border-radius: 28px;
-      padding: 35px 30px;
+      padding: 40px 32px;
       box-shadow: var(--card-shadow);
       border: 1px solid #f0e6f8;
       position: relative;
@@ -451,10 +450,10 @@
 
     .letter-title {
       font-family: 'Quicksand', sans-serif;
-      font-size: 1.5rem;
+      font-size: 1.6rem;
       font-weight: 700;
       color: var(--deep-wisteria);
-      margin-bottom: 16px;
+      margin-bottom: 18px;
       text-align: center;
     }
 
@@ -466,18 +465,18 @@
     }
 
     .letter-body p {
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .letter-sign {
       text-align: right;
       font-weight: 700;
-      font-size: 1.6rem;
+      font-size: 1.55rem;
       color: var(--warm-burgundy);
-      margin-top: 20px;
+      margin-top: 24px;
     }
 
-    /* Floating Music Toggle Button */
+    /* Floating Music Toggle Pill */
     .music-pill {
       position: fixed;
       bottom: 24px;
@@ -529,7 +528,7 @@
 </head>
 <body>
 
-  <!-- Background canvas for floating petals -->
+  <!-- Floating Ambient Petals Background -->
   <canvas id="petals-canvas"></canvas>
 
   <!-- Gift Unbox Opening Screen -->
@@ -545,7 +544,7 @@
       </svg>
     </div>
     <h1 class="gift-title">A Special Surprise For You ✨</h1>
-    <p class="gift-subtitle">Wrapped with lots of love just for your birthday</p>
+    <p class="gift-subtitle">Wrapped with all my love, just for your birthday</p>
     <button class="unbox-btn" onclick="startCelebration()">Tap to Unbox 🎁</button>
   </div>
 
@@ -562,9 +561,9 @@
   <!-- Main Content Container -->
   <div class="container">
     <div class="header">
-      <div class="tagline">Happy Birthday!</div>
+      <div class="tagline">Happy Birthday My Darling 💜</div>
       <h1 class="main-title">Wishing You the Best Day Ever 🎉</h1>
-      <p class="sub-title">Here is to another year of laughs, smiles, and your big dreams coming true ✨</p>
+      <p class="sub-title">To the boy who makes my whole world shine brighter ✨</p>
     </div>
 
     <!-- Virtual Birthday Cake -->
@@ -602,63 +601,65 @@
       <button class="relight-btn" id="relightBtn" onclick="relightCandles(event)">Relight Candles ✨</button>
     </div>
 
-    <!-- Flip Cards: 3 Reasons -->
-    <h2 class="section-title">A Few Things I Love About You 💫</h2>
+    <!-- 3 Flip Cards -->
+    <h2 class="section-title">Why You Mean Everything To Me 💫</h2>
     <div class="reasons-grid">
       <div class="flip-card" onclick="flipCard(this)">
         <div class="flip-card-inner">
           <div class="flip-card-front">
-            <div class="icon">💡</div>
-            <div class="hint">How Hard You Work</div>
-            <div class="tap-tag">tap to reveal</div>
-          </div>
-          <div class="flip-card-back">
-            Seeing your dedication and focus inspires me every single day.
-          </div>
-        </div>
-      </div>
-
-      <div class="flip-card" onclick="flipCard(this)">
-        <div class="flip-card-inner">
-          <div class="flip-card-front">
-            <div class="icon">🌸</div>
-            <div class="hint">Your Gentle Nature</div>
-            <div class="tap-tag">tap to reveal</div>
-          </div>
-          <div class="flip-card-back">
-            You bring so much calm, warmth, and genuine comfort into my world.
-          </div>
-        </div>
-      </div>
-
-      <div class="flip-card" onclick="flipCard(this)">
-        <div class="flip-card-inner">
-          <div class="flip-card-front">
             <div class="icon">✨</div>
-            <div class="hint">Your Smile & Laugh</div>
+            <div class="hint">Those Cute Eyes</div>
             <div class="tap-tag">tap to reveal</div>
           </div>
           <div class="flip-card-back">
-            It immediately fixes even the most stressful college days.
+            One look into your eyes and the entire noisy world goes completely quiet. I forget everything else the second I’m with you.
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" onclick="flipCard(this)">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <div class="icon">🤝</div>
+            <div class="hint">Holding Your Hand</div>
+            <div class="tap-tag">tap to reveal</div>
+          </div>
+          <div class="flip-card-back">
+            Your warmth feels like home. Sharing our quiet lunches together and slipping my hand into yours is my favorite place to be.
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" onclick="flipCard(this)">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <div class="icon">🌱</div>
+            <div class="hint">Watching You Rise</div>
+            <div class="tap-tag">tap to reveal</div>
+          </div>
+          <div class="flip-card-back">
+            You help me through everything, and nothing will make me prouder than standing by your side as you reach every height in life.
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Letter Note -->
+    <!-- The Diya Promise Letter -->
     <div class="letter-card">
-      <h3 class="letter-title">A Little Birthday Note</h3>
+      <h3 class="letter-title">To My Whole World 💌</h3>
       <div class="letter-body">
-        <p>Happy Birthday!</p>
-        <p>I hope your day is filled with everything that brings a smile to your face. Thank you for all the laughs, the talks, and simply being the wonderful person you are.</p>
-        <p>Keep shining, keep working towards everything you dream of, and remember I am always rooting for you.</p>
+        <p>Happy Birthday, my darling.</p>
+        <p>Whenever I am with you, the rest of the world simply fades away. Sitting across from you at lunch, looking into those adorable eyes that make my heart skip, and feeling the steady warmth of your hand in mine—those are the moments I hold closest to my heart.</p>
+        <p>You are so genuinely special to me. You help me, you ground me, and you make every single day easier just by existing in it. You are the one person I truly, completely believe in.</p>
+        <p>I want nothing more than to watch you grow, conquer every goal, and build the grandest life. I wish with all my heart that you get every single thing your soul dreams of.</p>
+        <p>May your happiness glow radiant and unwavering, like the flame of a sacred diya. And I promise you this: through every season and every storm, I will make sure the oil in that diya never, ever runs dry. My heart will keep it burning bright for you forever.</p>
       </div>
-      <div class="letter-sign">With all my love 💜</div>
+      <div class="letter-sign">Forever & completely yours, with all my love 💜✨</div>
     </div>
   </div>
 
   <script>
-    // --- Floating Petals Canvas ---
+    // --- Floating Ambient Petals Canvas ---
     const canvas = document.getElementById('petals-canvas');
     const ctx = canvas.getContext('2d');
     let width = canvas.width = window.innerWidth;
@@ -703,7 +704,7 @@
     }
     animatePetals();
 
-    // --- Unbox and Confetti ---
+    // --- Unbox & Confetti ---
     let candlesBlown = false;
 
     function startCelebration() {
@@ -721,12 +722,12 @@
       });
     }
 
-    // --- Flip Cards ---
+    // --- Card Flip Logic ---
     function flipCard(card) {
       card.classList.toggle('flipped');
     }
 
-    // --- Cake Candle Blowing ---
+    // --- Candle Blowing Logic ---
     function blowCandles() {
       if (candlesBlown) return;
       candlesBlown = true;
@@ -741,7 +742,6 @@
       document.getElementById('wishText').classList.add('show');
       document.getElementById('relightBtn').classList.add('show');
 
-      // Double confetti burst for wish
       setTimeout(() => {
         confetti({
           particleCount: 100,
@@ -767,7 +767,7 @@
       document.getElementById('relightBtn').classList.remove('show');
     }
 
-    // --- Built-in Web Audio API Lofi Melody ---
+    // --- Synthesizer Birthday Melody ---
     let audioCtx = null;
     let isPlaying = false;
     let melodyTimeout = null;
@@ -804,7 +804,6 @@
       musicBtn.classList.add('playing');
       document.getElementById('musicText').innerText = "Playing 🎵";
 
-      // Happy birthday notes (C4, D4, E4, F4, G4, A4, B4, C5)
       const notes = {
         C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23,
         G4: 392.00, A4: 440.00, Bb4: 466.16, B4: 493.88, C5: 523.25
