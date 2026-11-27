@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Happy Birthday, My Darling! 🎂✨</title>
+  <title>Happy Birthday, My Darling Rehan! 🎂✨</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;600;700;800&family=Quicksand:wght@600;700;800&display=swap" rel="stylesheet">
@@ -153,7 +153,24 @@
       font-weight: 700;
       color: var(--deep-wisteria);
       line-height: 1.2;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
+    }
+
+    /* Heartbeat glowing pulse icon */
+    .heartbeat-pulse {
+      font-size: 1.8rem;
+      display: inline-block;
+      animation: heartbeat 1.4s infinite ease-in-out;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 4px #ff8da1); }
+      14% { transform: scale(1.3); filter: drop-shadow(0 0 12px #ff4d6d); }
+      28% { transform: scale(1); filter: drop-shadow(0 0 4px #ff8da1); }
+      42% { transform: scale(1.2); filter: drop-shadow(0 0 10px #ff4d6d); }
+      70% { transform: scale(1); }
     }
 
     .sub-title {
@@ -162,7 +179,7 @@
       font-weight: 600;
     }
 
-    /* Live Countdown / Birthday Status Pill */
+    /* Live Countdown / Status Banner */
     .timer-pill {
       background: rgba(255, 255, 255, 0.85);
       border: 1.5px solid var(--wisteria);
@@ -503,7 +520,67 @@
       line-height: 1.45;
     }
 
-    /* --- Feature: Redeemable Birthday Love Coupons --- */
+    /* --- NEW FEATURE: Romantic Love Jar --- */
+    .jar-section {
+      background: linear-gradient(135deg, #fffcfd, #fbf7ff);
+      border-radius: 28px;
+      padding: 35px 25px;
+      box-shadow: var(--card-shadow);
+      border: 1px solid #f2e7fa;
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .jar-icon {
+      font-size: 3.5rem;
+      cursor: pointer;
+      display: inline-block;
+      animation: gentleFloat 2.6s ease-in-out infinite alternate;
+      filter: drop-shadow(0 8px 16px rgba(178, 152, 220, 0.4));
+    }
+
+    @keyframes gentleFloat {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-8px); }
+    }
+
+    .jar-note-box {
+      background: #ffffff;
+      border: 2px dashed #b298dc;
+      border-radius: 20px;
+      padding: 20px 24px;
+      margin: 20px auto 16px;
+      max-width: 500px;
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Caveat', cursive;
+      font-size: 1.55rem;
+      color: var(--warm-burgundy);
+      line-height: 1.45;
+      box-shadow: inset 0 2px 8px rgba(108, 82, 151, 0.05);
+      transition: all 0.35s ease;
+    }
+
+    .pick-note-btn {
+      background: linear-gradient(135deg, #b298dc, #6c5297);
+      color: #fff;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 30px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(108, 82, 151, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .pick-note-btn:hover {
+      transform: translateY(-2px) scale(1.04);
+    }
+
+    /* Redeemable Coupons */
     .coupons-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -601,7 +678,7 @@
       pointer-events: none;
     }
 
-    /* --- Feature: Sweet Birthday Rules Checklist --- */
+    /* Birthday Rules Checklist */
     .rules-card {
       background: rgba(255, 255, 255, 0.9);
       border-radius: 26px;
@@ -658,6 +735,54 @@
     .rule-item.checked .rule-text {
       text-decoration: line-through;
       opacity: 0.6;
+    }
+
+    /* --- NEW FEATURE: Little Forever Vows Scroll --- */
+    .vows-card {
+      background: #fffdf9;
+      border-radius: 26px;
+      padding: 32px 26px;
+      box-shadow: var(--card-shadow);
+      border: 1px solid #f3e9d2;
+      margin-bottom: 45px;
+      position: relative;
+    }
+
+    .vows-card::before {
+      content: "🕯️ Our Little Forever Vows 🕯️";
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #fff;
+      border: 1px solid #e8dbbe;
+      border-radius: 50px;
+      padding: 4px 18px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #7d5a2d;
+    }
+
+    .vows-list {
+      list-style: none;
+      padding: 10px 0 0;
+    }
+
+    .vows-list li {
+      font-family: 'Caveat', cursive;
+      font-size: 1.45rem;
+      color: #4f3b25;
+      line-height: 1.6;
+      padding: 8px 0;
+      border-bottom: 1px dashed rgba(214, 196, 160, 0.4);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .vows-list li:last-child {
+      border-bottom: none;
     }
 
     /* Letter Card */
@@ -911,7 +1036,7 @@
       padding: 0 10px;
     }
 
-    /* --- Feature: Floating Hugs & Kisses Dispenser --- */
+    /* Hugs & Kisses Dispenser */
     .hug-pill {
       position: fixed;
       bottom: 24px;
@@ -960,7 +1085,7 @@
       100% { opacity: 0; transform: translate(var(--dx), -100px) scale(1.4); }
     }
 
-    /* Floating Music Toggle Pill */
+    /* Music Toggle Button */
     .music-pill {
       position: fixed;
       bottom: 24px;
@@ -1019,7 +1144,7 @@
 </head>
 <body>
 
-  <!-- Floating Ambient Petals Canvas -->
+  <!-- Floating Petals Canvas -->
   <canvas id="petals-canvas"></canvas>
 
   <!-- Gift Unbox Opening Screen -->
@@ -1060,6 +1185,7 @@
     <div class="header">
       <div class="tagline">Happy Birthday My Darling 💜</div>
       <h1 class="main-title">Wishing You the Best Day Ever 🎉</h1>
+      <div><span class="heartbeat-pulse" title="My heart beats for you!">💖</span></div>
       <p class="sub-title">To the boy who makes my whole world shine brighter ✨</p>
       
       <!-- Live Birthday Countdown / Status Banner -->
@@ -1103,7 +1229,7 @@
         Close your eyes, make a wish, and let me know what it is! 🥳💜
       </div>
 
-      <!-- Secret Wish Input Box (Delivers to your Formspree) -->
+      <!-- Secret Wish Input Box -->
       <div class="wish-form-wrapper" id="wishFormWrapper">
         <textarea id="rehanWish" class="wish-textarea" placeholder="Type your birthday wish here... I promise to keep it safe 💭✨"></textarea>
         <button type="button" class="send-wish-btn" id="sendWishBtn" onclick="submitWishToMe()">
@@ -1160,7 +1286,19 @@
       </div>
     </div>
 
-    <!-- Feature: Redeemable Birthday Love Coupons -->
+    <!-- NEW FEATURE: Romantic Love Jar -->
+    <div class="jar-section">
+      <h2 class="section-title" style="margin-bottom: 8px;">A Jar of Reasons I Adore You 🏺🌸</h2>
+      <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 12px;">Tap below whenever you want a sweet reminder of how loved you are</p>
+      
+      <div class="jar-icon" onclick="pickLoveNote()">🫙</div>
+      <div class="jar-note-box" id="jarNoteText">
+        "Every single second by your side is my favorite chapter." ✨
+      </div>
+      <button class="pick-note-btn" onclick="pickLoveNote()">Pick Another Love Note 💌</button>
+    </div>
+
+    <!-- Redeemable Birthday Love Coupons -->
     <h2 class="section-title">Special Birthday Coupons For You 🎟️</h2>
     <div class="coupons-grid">
       <div class="coupon-card" id="coupon1">
@@ -1188,7 +1326,7 @@
       </div>
     </div>
 
-    <!-- Feature: Rehan's Official Birthday Rules -->
+    <!-- Official Birthday Rules -->
     <h2 class="section-title">Official Birthday Rules for Rehan 📜✨</h2>
     <div class="rules-card">
       <div class="rule-item" onclick="toggleRule(this)">
@@ -1209,6 +1347,17 @@
       </div>
     </div>
 
+    <!-- NEW FEATURE: Little Forever Vows Scroll -->
+    <div class="vows-card">
+      <ul class="vows-list">
+        <li>🌸 <span>I promise to always listen whenever you've had a long, exhausting day.</span></li>
+        <li>🌸 <span>I promise to cheer the loudest for every single success you achieve.</span></li>
+        <li>🌸 <span>I promise to hold your hand a little tighter whenever you feel unsure.</span></li>
+        <li>🌸 <span>I promise to save the best bites of food and sweet treats just for you.</span></li>
+        <li>🌸 <span>I promise that no matter how big this world gets, my heart is always your safe home.</span></li>
+      </ul>
+    </div>
+
     <!-- The Diya Promise Letter -->
     <div class="letter-card">
       <h3 class="letter-title">To My Whole World 💌</h3>
@@ -1221,7 +1370,7 @@
       </div>
       <div class="letter-sign">Forever & completely yours, with all my love 💜✨</div>
 
-      <!-- The Secret Button -->
+      <!-- Secret Question Button -->
       <div class="secret-btn-wrap">
         <button class="secret-btn" onclick="openSecretModal()">
           <span>One Little Secret Question For You</span>
@@ -1231,12 +1380,12 @@
     </div>
   </div>
 
-  <!-- Interactive Secret Question & Bunny Kiss Modal -->
+  <!-- Secret Question & Kissing Bunnies Modal -->
   <div class="modal-overlay" id="secretModal">
     <div class="modal-box">
       <button class="close-modal" onclick="closeSecretModal()">✕</button>
 
-      <!-- Stage 1: The Romantic Question -->
+      <!-- Stage 1: Question -->
       <div id="questionStage">
         <p class="romantic-preface">
           "Out of all the people and places in this world... having you by my side is my favorite blessing."
@@ -1351,12 +1500,10 @@
     function updateBirthdayTimer() {
       const pill = document.getElementById('birthdayStatusPill');
       const now = new Date();
-      // Target: Midnight tonight / tomorrow start
       const targetMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0);
       const diff = targetMidnight - now;
 
       if (diff > 0 && diff < 86400000 && now.getHours() >= 12) {
-        // Less than 12 hours to midnight
         const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
         const minutes = Math.floor((diff / 1000 / 60) % 60);
         const seconds = Math.floor((diff / 1000) % 60);
@@ -1388,6 +1535,41 @@
 
     function flipCard(card) {
       card.classList.toggle('flipped');
+    }
+
+    // --- Romantic Jar of Love Notes ---
+    const loveNotes = [
+      "Every single second by your side is my favorite chapter.",
+      "The warmth of your hand in mine makes every worry disappear.",
+      "Your laugh is my absolute favorite sound in the world.",
+      "Thank you for being my calm safe space in the middle of chaos.",
+      "Those cute eyes of yours still make my heart skip a beat every time.",
+      "Eating lunch with you is the highlight of my entire day.",
+      "I love how hard you work and how passionately you chase your goals.",
+      "You make me feel loved, heard, and cherished every single day.",
+      "Loving you is the easiest, sweetest thing I have ever done.",
+      "I am so endlessly proud of the wonderful person you are, my darling."
+    ];
+    let noteIdx = 0;
+
+    function pickLoveNote() {
+      const noteBox = document.getElementById('jarNoteText');
+      noteBox.style.opacity = '0';
+      noteBox.style.transform = 'translateY(6px)';
+
+      setTimeout(() => {
+        noteIdx = (noteIdx + 1) % loveNotes.length;
+        noteBox.innerText = `"${loveNotes[noteIdx]}" ✨`;
+        noteBox.style.opacity = '1';
+        noteBox.style.transform = 'translateY(0)';
+      }, 250);
+
+      confetti({
+        particleCount: 35,
+        spread: 50,
+        origin: { y: 0.65 },
+        colors: ['#ff8da1', '#f8bbd0', '#ffd1dc']
+      });
     }
 
     // --- Candle Blowing Logic ---
