@@ -476,6 +476,209 @@
       margin-top: 24px;
     }
 
+    /* Surprise Button at end of letter */
+    .secret-btn-wrap {
+      text-align: center;
+      margin-top: 35px;
+    }
+
+    .secret-btn {
+      background: linear-gradient(135deg, #ff8da1, #c884c7);
+      color: #fff;
+      border: none;
+      padding: 15px 36px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(200, 132, 199, 0.45);
+      transition: all 0.3s ease;
+      animation: pulseGlow 2.2s infinite;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); box-shadow: 0 8px 22px rgba(200, 132, 199, 0.4); }
+      50% { transform: scale(1.04); box-shadow: 0 12px 30px rgba(255, 141, 161, 0.6); }
+    }
+
+    .secret-btn:hover {
+      transform: translateY(-3px) scale(1.06);
+    }
+
+    /* Secret Modal (Question & Bunny stages) */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(45, 27, 60, 0.65);
+      backdrop-filter: blur(8px);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.4s ease, visibility 0.4s;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 32px;
+      max-width: 540px;
+      width: 100%;
+      padding: 38px 28px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(78, 41, 107, 0.3);
+      position: relative;
+      overflow: hidden;
+      transform: scale(0.9);
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .modal-overlay.active .modal-box {
+      transform: scale(1);
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 18px;
+      right: 20px;
+      background: #f4ecfc;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      color: var(--deep-wisteria);
+      font-weight: 700;
+    }
+
+    /* Question Screen */
+    .romantic-preface {
+      font-family: 'Caveat', cursive;
+      font-size: 1.5rem;
+      color: var(--deep-wisteria);
+      line-height: 1.4;
+      margin-bottom: 18px;
+    }
+
+    .cute-q-title {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--warm-burgundy);
+      margin-bottom: 26px;
+    }
+
+    .options-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 380px;
+      margin: 0 auto;
+    }
+
+    .choice-btn {
+      background: #faf6ff;
+      border: 2px solid var(--wisteria);
+      padding: 16px 24px;
+      border-radius: 20px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--deep-wisteria);
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .choice-btn:hover {
+      background: linear-gradient(135deg, var(--wisteria), var(--deep-wisteria));
+      color: #fff;
+      border-color: transparent;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(108, 82, 151, 0.3);
+    }
+
+    /* Bunny Kiss Stage */
+    #bunnyStage {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #bunnyStage.active {
+      display: flex;
+      animation: fadeInZoom 0.5s ease;
+    }
+
+    @keyframes fadeInZoom {
+      0% { opacity: 0; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .bunny-stage-art {
+      width: 240px;
+      height: 180px;
+      position: relative;
+      margin-bottom: 15px;
+    }
+
+    /* Kissing Bunny CSS SVG */
+    .bunny-svg-wrap {
+      width: 100%;
+      height: 100%;
+    }
+
+    .kiss-heart {
+      position: absolute;
+      top: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 2rem;
+      animation: floatKiss 1.6s ease-in-out infinite;
+    }
+
+    @keyframes floatKiss {
+      0%, 100% { transform: translateX(-50%) translateY(0) scale(1); }
+      50% { transform: translateX(-50%) translateY(-14px) scale(1.25); }
+    }
+
+    .bunny-wish-title {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--deep-wisteria);
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+
+    .bunny-wish-name {
+      color: #e91e63;
+      display: inline-block;
+    }
+
+    .bunny-note {
+      font-family: 'Caveat', cursive;
+      font-size: 1.55rem;
+      color: var(--warm-burgundy);
+      line-height: 1.5;
+      margin-top: 10px;
+      padding: 0 10px;
+    }
+
     /* Floating Music Toggle Pill */
     .music-pill {
       position: fixed;
@@ -528,7 +731,7 @@
 </head>
 <body>
 
-  <!-- Floating Ambient Petals Background -->
+  <!-- Floating Ambient Petals Canvas -->
   <canvas id="petals-canvas"></canvas>
 
   <!-- Gift Unbox Opening Screen -->
@@ -655,6 +858,108 @@
         <p>May your happiness glow radiant and unwavering, like the flame of a sacred diya. And I promise you this: through every season and every storm, I will make sure the oil in that diya never, ever runs dry. My heart will keep it burning bright for you forever.</p>
       </div>
       <div class="letter-sign">Forever & completely yours, with all my love 💜✨</div>
+
+      <!-- The Secret Button -->
+      <div class="secret-btn-wrap">
+        <button class="secret-btn" onclick="openSecretModal()">
+          <span>One Little Secret Question For You</span>
+          <span>💌</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Secret Question & Bunny Kiss Modal -->
+  <div class="modal-overlay" id="secretModal">
+    <div class="modal-box">
+      <button class="close-modal" onclick="closeSecretModal()">✕</button>
+
+      <!-- Stage 1: The Romantic Question -->
+      <div id="questionStage">
+        <p class="romantic-preface">
+          "Out of all the people and places in this world... having you by my side is my favorite blessing."
+        </p>
+        <h3 class="cute-q-title">Are you happy with me? 🥺✨</h3>
+        
+        <div class="options-stack">
+          <button class="choice-btn" onclick="handleAnswer('yes')">
+            <span>a)</span> Yes! 🥰
+          </button>
+          <button class="choice-btn" onclick="handleAnswer('definitely')">
+            <span>b)</span> Definitely yess! 💖💍
+          </button>
+        </div>
+      </div>
+
+      <!-- Stage 2: Hugging & Kissing Bunnies -->
+      <div id="bunnyStage">
+        <div class="bunny-stage-art">
+          <div class="kiss-heart">💖</div>
+          <!-- Cute Hugging & Kissing Bunnies Vector Artwork -->
+          <svg class="bunny-svg-wrap" viewBox="0 0 260 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Left Bunny (Boy bunny leaning in) -->
+            <g id="leftBunny">
+              <!-- Left Bunny Ear Left -->
+              <ellipse cx="68" cy="45" rx="10" ry="32" transform="rotate(-15 68 45)" fill="#ffffff" stroke="#e0d5ec" stroke-width="3"/>
+              <ellipse cx="68" cy="45" rx="5" ry="20" transform="rotate(-15 68 45)" fill="#ffd1dc"/>
+              <!-- Left Bunny Ear Right -->
+              <ellipse cx="94" cy="40" rx="9" ry="30" transform="rotate(10 94 40)" fill="#ffffff" stroke="#e0d5ec" stroke-width="3"/>
+              <ellipse cx="94" cy="40" rx="4" ry="18" transform="rotate(10 94 40)" fill="#ffd1dc"/>
+              <!-- Body -->
+              <ellipse cx="85" cy="145" rx="42" ry="36" fill="#ffffff" stroke="#e0d5ec" stroke-width="3"/>
+              <!-- Head leaning right -->
+              <circle cx="95" cy="95" r="36" fill="#ffffff" stroke="#e0d5ec" stroke-width="3"/>
+              <!-- Cheeks -->
+              <ellipse cx="80" cy="104" rx="6" ry="4" fill="#ffb6c1" opacity="0.6"/>
+              <!-- Happy Kissing Closed Eyes -->
+              <path d="M82 92 Q88 86 94 92" stroke="#4a3b53" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+              <!-- Little Kissing Pout Nose/Mouth -->
+              <circle cx="106" cy="98" r="3" fill="#ff9ebb"/>
+              <path d="M107 101 Q113 103 116 100" stroke="#4a3b53" stroke-width="2" stroke-linecap="round" fill="none"/>
+              <!-- Arm reaching around to hug -->
+              <path d="M98 135 C118 135 138 132 144 125" stroke="#ffffff" stroke-width="12" stroke-linecap="round"/>
+              <path d="M98 135 C118 135 138 132 144 125" stroke="#e0d5ec" stroke-width="2" stroke-linecap="round" fill="none"/>
+            </g>
+
+            <!-- Right Bunny (Girl bunny snuggling & kissing back) -->
+            <g id="rightBunny">
+              <!-- Right Bunny Ear Right -->
+              <ellipse cx="192" cy="45" rx="10" ry="32" transform="rotate(15 192 45)" fill="#fff5f8" stroke="#f3c4d3" stroke-width="3"/>
+              <ellipse cx="192" cy="45" rx="5" ry="20" transform="rotate(15 192 45)" fill="#ffb6c1"/>
+              <!-- Right Bunny Ear Left with Cute Flower -->
+              <ellipse cx="166" cy="40" rx="9" ry="30" transform="rotate(-10 166 40)" fill="#fff5f8" stroke="#f3c4d3" stroke-width="3"/>
+              <ellipse cx="166" cy="40" rx="4" ry="18" transform="rotate(-10 166 40)" fill="#ffb6c1"/>
+              <!-- Flower clip -->
+              <circle cx="152" cy="62" r="5" fill="#b298dc"/>
+              <circle cx="152" cy="62" r="2.5" fill="#ffd166"/>
+              <!-- Body -->
+              <ellipse cx="175" cy="145" rx="42" ry="36" fill="#fff5f8" stroke="#f3c4d3" stroke-width="3"/>
+              <!-- Head leaning left -->
+              <circle cx="165" cy="95" r="36" fill="#fff5f8" stroke="#f3c4d3" stroke-width="3"/>
+              <!-- Cheeks blushing -->
+              <ellipse cx="180" cy="104" rx="7" ry="4" fill="#ff8da1" opacity="0.6"/>
+              <!-- Happy Closed Eye -->
+              <path d="M166 92 Q172 86 178 92" stroke="#4a3b53" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+              <!-- Kissing Cheek Touch -->
+              <circle cx="154" cy="98" r="3" fill="#ff8da1"/>
+              <!-- Cute hugging arm wrapping around left bunny -->
+              <path d="M162 135 C142 135 122 132 114 123" stroke="#fff5f8" stroke-width="12" stroke-linecap="round"/>
+              <path d="M162 135 C142 135 122 132 114 123" stroke="#f3c4d3" stroke-width="2" stroke-linecap="round" fill="none"/>
+            </g>
+            <!-- Little floating kiss sparkles -->
+            <circle cx="130" cy="75" r="3" fill="#ffb6c1"/>
+            <circle cx="120" cy="65" r="2" fill="#ffd166"/>
+            <circle cx="140" cy="62" r="2.5" fill="#b298dc"/>
+          </svg>
+        </div>
+
+        <h2 class="bunny-wish-title">
+          Happy Birthday my dear <span class="bunny-wish-name">Rehan</span>! 💜
+        </h2>
+        <p class="bunny-note">
+          "I will always be right here hugging you tight and never letting go! Sending you the sweetest birthday kisses!" 💋✨
+        </p>
+      </div>
     </div>
   </div>
 
@@ -765,6 +1070,32 @@
       document.getElementById('cakeInstruction').innerText = "Tap the cake to blow out your candles! 🎂";
       document.getElementById('wishText').classList.remove('show');
       document.getElementById('relightBtn').classList.remove('show');
+    }
+
+    // --- Secret Modal & Bunny Kiss Logic ---
+    function openSecretModal() {
+      document.getElementById('questionStage').style.display = 'block';
+      document.getElementById('bunnyStage').classList.remove('active');
+      document.getElementById('secretModal').classList.add('active');
+    }
+
+    function closeSecretModal() {
+      document.getElementById('secretModal').classList.remove('active');
+    }
+
+    function handleAnswer(choice) {
+      // Trigger confetti celebration on selecting either yes/definitely yes
+      confetti({
+        particleCount: 120,
+        spread: 90,
+        origin: { y: 0.4 },
+        colors: ['#ff8da1', '#ffb6c1', '#b298dc', '#ffd166', '#ff4d6d']
+      });
+
+      // Smooth switch to hugging/kissing bunny screen
+      document.getElementById('questionStage').style.display = 'none';
+      const bunnyStage = document.getElementById('bunnyStage');
+      bunnyStage.classList.add('active');
     }
 
     // --- Synthesizer Birthday Melody ---
