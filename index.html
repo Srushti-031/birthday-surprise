@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Happy Birthday, My Darling Danu! 🎂✨</title>
+  <title>Happy Birthday, My Darling Rehan! 🎂✨</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;600;700;800&family=Quicksand:wght@600;700;800&display=swap" rel="stylesheet">
@@ -22,7 +22,7 @@
       --card-shadow: 0 10px 30px rgba(108, 82, 151, 0.12);
     }
 
-    * {
+- {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -1319,7 +1319,7 @@
 
       <!-- Secret Wish Input Box -->
       <div class="wish-form-wrapper" id="wishFormWrapper">
-        <textarea id="danuWish" class="wish-textarea" placeholder="Type your birthday wish here... I promise to keep it safe 💭✨"></textarea>
+        <textarea id="rehanWish" class="wish-textarea" placeholder="Type your birthday wish here... I promise to keep it safe 💭✨"></textarea>
         <button type="button" class="send-wish-btn" id="sendWishBtn" onclick="submitWishToMe()">
           Send My Wish to You 💌
         </button>
@@ -1415,7 +1415,7 @@
     </div>
 
     <!-- Official Birthday Rules -->
-    <h2 class="section-title">Official Birthday Rules for Danu 📜✨</h2>
+    <h2 class="section-title">Official Birthday Rules for Rehan 📜✨</h2>
     <div class="rules-card">
       <div class="rule-item" onclick="toggleRule(this)">
         <div class="rule-checkbox">✓</div>
@@ -1444,7 +1444,7 @@
       </p>
 
       <div class="gift-input-wrap">
-        <textarea id="danuGiftDemand" class="gift-demand-textarea" placeholder="Dear Srushti, for my birthday I demand... (A treat, a gift you've had your eye on, a trip, or something sweet!) 💭🛍️"></textarea>
+        <textarea id="rehanGiftDemand" class="gift-demand-textarea" placeholder="Dear Srushti, for my birthday I demand... (A treat, a gift you've had your eye on, a trip, or something sweet!) 💭🛍️"></textarea>
         <button type="button" class="gift-demand-btn" id="sendGiftDemandBtn" onclick="submitGiftDemand()">
           Lock In My Gift Request 🎀
         </button>
@@ -1550,7 +1550,7 @@
         </div>
 
         <h2 class="bunny-wish-title">
-          Happy Birthday my dear <span class="bunny-wish-name">Danu</span>! 💜
+          Happy Birthday my dear <span class="bunny-wish-name">Rehan</span>! 💜
         </h2>
         <p class="bunny-note">
           "I will always be right here hugging you tight and never letting go! Sending you the sweetest birthday kisses!" 💋✨
@@ -1616,7 +1616,7 @@
         const seconds = Math.floor((diff / 1000) % 60);
         pill.innerHTML = `⏳ Counting down to your special day: <strong>${hours}h ${minutes}m ${seconds}s</strong> ✨`;
       } else {
-        pill.innerHTML = `🎉 Officially Danu's Birthday! The entire world is celebrating you today 💖`;
+        pill.innerHTML = `🎉 Officially Rehan's Birthday! The entire world is celebrating you today 💖`;
       }
     }
     setInterval(updateBirthdayTimer, 1000);
@@ -1723,7 +1723,7 @@
 
     // --- Submit Wish To Your Formspree Endpoint ---
     async function submitWishToMe() {
-      const wishText = document.getElementById('danuWish').value.trim();
+      const wishText = document.getElementById('rehanWish').value.trim();
       const sendBtn = document.getElementById('sendWishBtn');
       const sentMsg = document.getElementById('wishSentMsg');
 
@@ -1745,7 +1745,7 @@
             "Accept": "application/json"
           },
           body: JSON.stringify({
-            sender: "Danu",
+            sender: "Rehan",
             submission_type: "Birthday Wish",
             birthday_wish: wishText,
             timestamp: new Date().toLocaleString()
@@ -1753,7 +1753,7 @@
         });
 
         sendBtn.style.display = "none";
-        document.getElementById('danuWish').style.display = "none";
+        document.getElementById('rehanWish').style.display = "none";
         sentMsg.style.display = "block";
 
         confetti({
@@ -1765,14 +1765,14 @@
 
       } catch (err) {
         sendBtn.style.display = "none";
-        document.getElementById('danuWish').style.display = "none";
+        document.getElementById('rehanWish').style.display = "none";
         sentMsg.style.display = "block";
       }
     }
 
     // --- Submit Gift Demand To Your Formspree Endpoint ---
     async function submitGiftDemand() {
-      const demandText = document.getElementById('danuGiftDemand').value.trim();
+      const demandText = document.getElementById('rehanGiftDemand').value.trim();
       const sendBtn = document.getElementById('sendGiftDemandBtn');
       const sentMsg = document.getElementById('giftDemandSentMsg');
 
@@ -1794,7 +1794,7 @@
             "Accept": "application/json"
           },
           body: JSON.stringify({
-            sender: "Danu",
+            sender: "Rehan",
             submission_type: "Birthday Gift Request",
             gift_demand: demandText,
             timestamp: new Date().toLocaleString()
@@ -1802,7 +1802,7 @@
         });
 
         sendBtn.style.display = "none";
-        document.getElementById('danuGiftDemand').style.display = "none";
+        document.getElementById('rehanGiftDemand').style.display = "none";
         sentMsg.style.display = "block";
 
         confetti({
@@ -1814,7 +1814,7 @@
 
       } catch (err) {
         sendBtn.style.display = "none";
-        document.getElementById('danuGiftDemand').style.display = "none";
+        document.getElementById('rehanGiftDemand').style.display = "none";
         sentMsg.style.display = "block";
       }
     }
@@ -1981,3 +1981,5 @@
   </script>
 </body>
 </html>
+
+change the name from Rehan to Danu 
